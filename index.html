@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>5-3 內分泌系統測驗</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+/* 版面：單欄閱讀寬度，頂部細進度條，卡片只用在題目與回饋 */
+:root{--bg:#f4f6f3;--card:#fff;--ink:#1c2a33;--mute:#5d6b73;--line:#d9e0dc;--accent:#0b6e63;--accent-ink:#fff;--warm:#c2410c;--good:#15803d;--bad:#b91c1c;--soft:#e4f1ee;--font:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10191d;--card:#18252b;--ink:#e6eeee;--mute:#9db0b3;--line:#2c3d44;--accent:#4fc3b3;--accent-ink:#06211d;--warm:#fb923c;--good:#4ade80;--bad:#f87171;--soft:#173a37;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#10191d;--card:#18252b;--ink:#e6eeee;--mute:#9db0b3;--line:#2c3d44;--accent:#4fc3b3;--accent-ink:#06211d;--warm:#fb923c;--good:#4ade80;--bad:#f87171;--soft:#173a37;color-scheme:dark}
+*{box-sizing:border-box}html,body{margin:0}body{background:var(--bg);color:var(--ink);font-family:var(--font);line-height:1.7;font-size:17px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.wrap{max-width:760px;margin:0 auto;padding:20px 16px 64px}
+h1,h2,h3{text-wrap:balance;line-height:1.35;margin:0}
+.eyebrow{font-size:.85rem;color:var(--accent);font-weight:700;letter-spacing:.08em}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--warm);outline-offset:2px}
+.btn{background:var(--accent);color:var(--accent-ink);border:0;border-radius:10px;padding:12px 22px;font-weight:700;cursor:pointer}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.btn.ghost{background:transparent;color:var(--accent);border:2px solid var(--accent)}
+.hidden{display:none!important}
+</style>
+
+<main class="wrap">
+
+<!-- 1. 填寫資料 -->
+<section id="s-intro">
+<style>
+#s-intro .head{padding:28px 0 20px;border-bottom:3px solid var(--accent);margin-bottom:24px}
+#s-intro h1{font-size:2rem;font-weight:900;margin:6px 0 8px}
+#s-intro .sub{color:var(--mute);margin:0}
+.form{display:grid;gap:18px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px}
+.field label{display:block;font-weight:700;margin-bottom:4px}
+.field input{width:100%;padding:11px 12px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg)}
+.field input:focus{border-color:var(--accent)}
+.field .hint{font-size:.85rem;color:var(--mute);margin:3px 0 0}
+.field .err{font-size:.88rem;color:var(--bad);margin:3px 0 0;min-height:1.2em}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:420px){.row2{grid-template-columns:1fr}}
+.facts{display:flex;flex-wrap:wrap;gap:8px 18px;margin:0 0 20px;padding:0;list-style:none;color:var(--mute);font-size:.95rem}
+.facts b{color:var(--ink)}
+.privacy{font-size:.85rem;color:var(--mute);margin:0}
+</style>
+<div class="head">
+  <div class="eyebrow">自然科 · 第五章 · 5-3</div>
+  <h1>內分泌系統小測驗</h1>
+  <p class="sub">涵蓋激素、腦垂腺、甲狀腺、副甲狀腺、胰島、腎上腺與性腺。</p>
+</div>
+<ul class="facts"><li><b id="qcount">23</b> 題選擇題</li><li>約 <b>10–15</b> 分鐘</li><li>交卷後才顯示答案與解析</li></ul>
+<form class="form" id="infoForm" novalidate>
+  <div class="row2">
+    <div class="field">
+      <label for="f-class">班級</label>
+      <input id="f-class" name="class" inputmode="numeric" autocomplete="off" placeholder="例：101" maxlength="6">
+      <p class="hint">請填數字，例如 101、203</p>
+      <p class="err" id="e-class" role="alert"></p>
+    </div>
+    <div class="field">
+      <label for="f-seat">座號</label>
+      <input id="f-seat" name="seat" inputmode="numeric" autocomplete="off" placeholder="例：7" maxlength="2">
+      <p class="hint">1 到 60</p>
+      <p class="err" id="e-seat" role="alert"></p>
+    </div>
+  </div>
+  <div class="field">
+    <label for="f-mail">信箱</label>
+    <input id="f-mail" name="email" type="email" autocomplete="email" placeholder="例：s123456@chc.edu.tw">
+    <p class="hint">請填學校信箱，結尾必須是 @chc.edu.tw</p>
+    <p class="err" id="e-mail" role="alert"></p>
+  </div>
+  <button class="btn" type="submit">開始測驗</button>
+  <p class="privacy">交卷後，成績會自動記錄給老師，並把回饋寄到你填寫的學校信箱。</p>
+</form>
+</section>
+
+<!-- 2. 測驗 -->
+<section id="s-quiz" class="hidden" aria-live="polite">
+<style>
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);padding:12px 0 10px;border-bottom:1px solid var(--line);margin-bottom:18px}
+.bar .meta{display:flex;justify-content:space-between;gap:10px;font-size:.9rem;color:var(--mute);margin-bottom:6px}
+.track{height:8px;background:var(--line);border-radius:6px;overflow:hidden}
+.fill{height:100%;background:var(--accent);width:0;transition:width .25s}
+.qcard{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px}
+.qcat{display:inline-block;font-size:.8rem;font-weight:700;color:var(--accent);background:var(--soft);padding:2px 10px;border-radius:20px;margin-bottom:10px}
+.qtext{font-size:1.15rem;font-weight:500;margin:0 0 16px}
+.opts{display:grid;gap:10px;margin:0;padding:0;border:0}
+.opt{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border:1.5px solid var(--line);border-radius:10px;cursor:pointer;background:var(--bg)}
+.opt:hover{border-color:var(--accent)}
+.opt input{margin-top:6px;accent-color:var(--accent)}
+.opt:has(input:checked){border-color:var(--accent);background:var(--soft);font-weight:500}
+.opt .lt{font-weight:700;color:var(--accent);min-width:1.2em}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:20px}
+.dots{display:flex;flex-wrap:wrap;gap:6px;margin-top:20px}
+.dot{width:30px;height:30px;border-radius:8px;border:1.5px solid var(--line);background:var(--card);font-size:.8rem;cursor:pointer}
+.dot.done{background:var(--soft);border-color:var(--accent);color:var(--accent);font-weight:700}
+.dot.cur{outline:3px solid var(--warm)}
+.fig{margin:0 0 16px;text-align:center}
+.fig svg{max-width:230px;width:100%;height:auto}
+.fig figcaption{font-size:.85rem;color:var(--mute)}
+.warn{color:var(--warm);font-size:.92rem;margin:12px 0 0;min-height:1.3em}
+</style>
+<div class="bar">
+  <div class="meta"><span id="who"></span><span id="prog"></span></div>
+  <div class="track"><div class="fill" id="fill"></div></div>
+</div>
+<div class="qcard" id="qcard"></div>
+<div class="nav">
+  <button class="btn ghost" id="prev" type="button">上一題</button>
+  <button class="btn" id="next" type="button">下一題</button>
+</div>
+<p class="warn" id="warn" role="alert"></p>
+<div class="dots" id="dots" aria-label="題號"></div>
+</section>
+
+<!-- 3. 結果 -->
+<section id="s-result" class="hidden">
+<style>
+.rhead{padding:24px 0 18px;border-bottom:3px solid var(--accent);margin-bottom:22px}
+.rhead .id{color:var(--mute);font-size:.95rem}
+.score{display:flex;align-items:baseline;gap:10px;margin:8px 0}
+.score .n{font-size:4rem;font-weight:900;line-height:1;color:var(--accent);font-variant-numeric:tabular-nums}
+.score .of{color:var(--mute)}
+.tier{font-size:1.25rem;font-weight:700;margin:4px 0 6px}
+.rsec{margin:32px 0 0}
+.rsec h2{font-size:1.25rem;margin-bottom:12px}
+.cats{display:grid;gap:12px}
+.cat{display:grid;grid-template-columns:7.5em 1fr 4.2em;gap:10px;align-items:center}
+@media (max-width:430px){.cat{grid-template-columns:6em 1fr 3.6em;font-size:.92rem}}
+.cat .bk{height:14px;background:var(--line);border-radius:7px;overflow:hidden}
+.cat .bv{height:100%;border-radius:7px}
+.cat .pc{text-align:right;font-variant-numeric:tabular-nums;font-weight:700}
+.lv-hi{background:var(--good)}.lv-mid{background:#d99a14}.lv-lo{background:var(--bad)}
+.advice{display:grid;gap:10px}
+.adv{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--warm);border-radius:10px;padding:14px 16px}
+.adv h3{font-size:1rem;margin-bottom:4px}
+.adv p{margin:0;font-size:.97rem}
+.adv.ok{border-left-color:var(--good)}
+.rev{display:grid;gap:12px}
+.ritem{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+.ritem .q{font-weight:500;margin:6px 0 10px}
+.ritem .ans{display:grid;gap:4px;font-size:.97rem}
+.ans .mine{color:var(--bad)}.ans .right{color:var(--good);font-weight:700}
+.ritem .why{margin:10px 0 0;padding-top:10px;border-top:1px dashed var(--line);font-size:.95rem;color:var(--mute)}
+.ritem .fig svg{max-width:170px}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.report{width:100%;min-height:140px;margin-top:12px;padding:12px;border:1.5px solid var(--line);border-radius:8px;background:var(--card);font-family:inherit;font-size:.92rem}
+.note{font-size:.88rem;color:var(--mute)}
+.sendst{border:1.5px solid var(--line);border-radius:10px;padding:12px 14px;background:var(--card);margin-top:-6px}
+.sendst.ok{border-color:var(--good)}.sendst.bad{border-color:var(--bad)}.sendst.wait{border-color:var(--warm)}
+.sendst button{margin-top:8px;padding:8px 16px}
+</style>
+<div id="result"></div>
+</section>
+
+</main>
+
+<script>
+/* ========= 設定：貼上 Apps Script 部署後的網頁應用程式網址 =========
+ 例："https://script.google.com/macros/s/AKfycb.../exec"
+ 留空時，交卷後不會自動寄信，學生改用「複製成績回報」。 */
+const ENDPOINT="https://script.google.com/macros/s/AKfycbyPNEZLrL80JYiUfNlu7KyzxG8kWYjsna-T9IXh6r-Xl72vo-ua25G4cIT97H-Qb1xx/exec";
+
+/* ========= 題庫 =========
+ cat：單元代碼；a：正確答案索引（作答時選項會隨機排列）
+ fig：是否附人體內分泌腺位置圖 */
+const CATS={
+  sys:{name:"激素與兩大系統",page:"P153",tip:"複習激素（荷爾蒙）的定義：由內分泌腺分泌、經血液運送、作用在特定細胞。再比較神經系統與內分泌系統：神經傳導「快、短、局部」，激素「慢、長、廣泛」。"},
+  pit:{name:"腦垂腺",page:"P155",tip:"腦垂腺位於大腦下方，能調控其他內分泌腺，所以是內分泌系統的主宰。記住生長激素：成長期過多→巨人症，過少→侏儒症。"},
+  thy:{name:"甲狀腺",page:"P155",tip:"甲狀腺素促進代謝。過多：代謝快、心跳快、體重減輕。不足：代謝慢，幼兒時期還會影響發育與智力（呆小症）。"},
+  para:{name:"副甲狀腺",page:"P156",tip:"副甲狀腺共 4 顆，包埋在甲狀腺背側，分泌副甲狀腺素調節血鈣。不足→血鈣過低→肌肉抽搐，嚴重會致死。"},
+  isl:{name:"胰島與血糖",page:"P156",tip:"胰島素降血糖（血糖進入細胞、轉成肝糖），不足會形成糖尿病；升糖素升血糖（肝糖→葡萄糖）。胰臟既是消化腺，也有內分泌的胰島。"},
+  adr:{name:"腎上腺",page:"P157",tip:"腎上腺素用在緊急或劇烈運動時：肝糖→葡萄糖、心跳加快、血壓升高、腸胃蠕動減慢，讓身體能應付挑戰。"},
+  gon:{name:"性腺",page:"P157",tip:"男性性腺是睪丸（精子＋雄性激素），女性性腺是卵巢（卵＋雌性激素）。性激素讓青春期出現第二性徵。"},
+  map:{name:"位置圖判讀",page:"P154",tip:"對照課本圖 5-11，把每個腺體的位置、名稱和功能連起來記：腦垂腺（頭）、甲狀腺（頸）、腎上腺（腎臟上方）、胰島（胰臟）、性腺（下腹）。"}
+};
+const Q=[
+ {cat:"sys",q:"動物體要調節身體內各部分的活動，以應付環境的變化，主要靠哪兩個系統？",o:["神經系統和內分泌系統","消化系統和循環系統","呼吸系統和排泄系統","神經系統和循環系統"],a:0,
+  why:"動物的生理反應主要由神經系統與內分泌系統共同控制與協調。"},
+ {cat:"sys",q:"內分泌腺分泌的物質稱為激素，激素又稱為什麼？",o:["荷爾蒙","消化液","酵素","抗體"],a:0,
+  why:"激素的別名是荷爾蒙。消化液由消化腺分泌，經導管送進消化道，激素則直接進入血液。"},
+ {cat:"sys",q:"激素分泌後，主要經由什麼運送到全身？",o:["血液","神經纖維","消化道","汗液"],a:0,
+  why:"激素由血液輸送到全身，但只會對特定的細胞發生作用。"},
+ {cat:"sys",q:"和神經系統相比，內分泌系統的特性是哪一項？",o:["作用較慢、影響時間較長、範圍較廣泛","作用較快、影響時間較短、範圍較局部","作用較快、影響時間較長、範圍較廣泛","作用較慢、影響時間較短、範圍較局部"],a:0,
+  why:"神經系統：快、短、局部。內分泌系統：慢、長、廣泛。激素與個體的生長發育有密切關聯，所以影響通常較持久。"},
+ {cat:"sys",q:"下列哪一個現象，主要是受激素調節所造成？",o:["蝌蚪變成青蛙","手碰到燙的東西立刻縮回","強光照射時瞳孔縮小","吃東西時分泌唾液"],a:0,
+  why:"蝌蚪變青蛙、毛毛蟲變蝴蝶，都是個體在適當時機分泌關鍵激素，造成形態的改變。其他選項是反射動作，由神經系統完成。"},
+ {cat:"pit",q:"人體的內分泌系統中，被稱為「主宰」的是哪一個內分泌腺？",o:["腦垂腺","甲狀腺","胰島","腎上腺"],a:0,
+  why:"腦垂腺會分泌多種激素，調控某些內分泌腺的分泌，所以被稱為內分泌系統的主宰。"},
+ {cat:"pit",q:"小明成長期間，哪一種激素分泌過多，骨骼過度增長，會形成巨人症？",o:["生長激素","胰島素","甲狀腺素","腎上腺素"],a:0,
+  why:"生長激素由腦垂腺分泌，促進個體生長發育。成長期過多→巨人症，過少→侏儒症。"},
+ {cat:"pit",q:"青春期的孩童，若腦垂腺的生長激素分泌不足，會造成什麼結果？",o:["體型過度矮小（侏儒症）","身材過度高大（巨人症）","血糖濃度過高","代謝速率過快"],a:0,
+  why:"生長激素分泌太少，體型會過度矮小，稱為侏儒症。"},
+ {cat:"thy",q:"某人代謝加快、心跳加快、體重逐漸減輕，最可能是哪一種激素分泌過多？",o:["甲狀腺素","副甲狀腺素","胰島素","升糖素"],a:0,
+  why:"甲狀腺素促進代謝。分泌過多時代謝旺盛、神經興奮、心跳加快，能量消耗多而體重減輕。"},
+ {cat:"thy",q:"幼兒時期甲狀腺素分泌不足，可能會有什麼影響？",o:["代謝減緩，影響生長發育與智力","血液中鈣濃度過低，肌肉抽搐","血糖濃度過高，尿液含葡萄糖","心跳加快、血壓升高"],a:0,
+  why:"甲狀腺素不足會使代謝減緩，影響生長發育，有時還影響智力發展。幼兒時期不足所造成的症狀，習稱呆小症。"},
+ {cat:"para",q:"血液中鈣的濃度太低，肌肉產生抽搐，嚴重時可能死亡。這是哪一種激素分泌不足？",o:["副甲狀腺素","甲狀腺素","生長激素","雄性激素"],a:0,
+  why:"副甲狀腺素調節體內鈣的濃度。分泌不足→血鈣過低→肌肉抽搐。"},
+ {cat:"para",q:"關於副甲狀腺的位置與數目，下列何者正確？",o:["共 4 顆，包埋在甲狀腺的背側","共 2 顆，位於腎臟上方","共 1 顆，位於大腦下方","共 2 顆，位於胰臟內"],a:0,
+  why:"副甲狀腺呈豆狀，共 4 顆，包埋在甲狀腺背側。腎臟上方是腎上腺，大腦下方是腦垂腺。"},
+ {cat:"isl",q:"某人的尿液加本氏液後加熱，結果呈橘紅色，他應依醫生指示常到醫院注射哪一種激素？",o:["胰島素","升糖素","甲狀腺素","腎上腺素"],a:0,
+  why:"本氏液加熱呈橘紅色表示尿中有葡萄糖，是胰島素不足造成的糖尿病，需補充胰島素。"},
+ {cat:"isl",q:"用餐後血糖濃度上升，此時胰島會分泌什麼，使血糖降低？",o:["胰島素","升糖素","副甲狀腺素","腎上腺素"],a:0,
+  why:"胰島素能促使血糖進入細胞被利用，或形成肝糖儲存，降低血糖濃度。"},
+ {cat:"isl",q:"肚子餓、血糖濃度太低時，胰島分泌增加的激素會使血糖如何變化？",o:["升糖素增加，肝糖轉成葡萄糖，血糖上升","胰島素增加，肝糖轉成葡萄糖，血糖上升","升糖素增加，葡萄糖轉成肝糖，血糖下降","胰島素增加，葡萄糖轉成肝糖，血糖下降"],a:0,
+  why:"升糖素使儲存的肝糖轉變為葡萄糖，釋放到血液中，使血糖上升。胰島素的作用則相反。"},
+ {cat:"isl",q:"哪一個器官既是消化腺，又含有內分泌腺？",o:["胰臟","肝臟","唾液腺","胃"],a:0,
+  why:"胰臟能分泌消化液（消化腺），其中團狀的胰島則分泌胰島素與升糖素（內分泌腺）。"},
+ {cat:"adr",q:"「狗急跳牆」和「怒髮衝冠」是哪一個內分泌腺作用的現象？",o:["腎上腺","甲狀腺","胰島","副甲狀腺"],a:0,
+  why:"緊急狀況時腎上腺分泌腎上腺素，讓個體能應付環境中的挑戰。"},
+ {cat:"adr",q:"遇到緊急狀況時，腎上腺素的作用不包括下列哪一項？",o:["使腸胃蠕動加快","使心跳加快","使血壓增高","使肝糖轉變為葡萄糖"],a:0,
+  why:"腎上腺素會使腸胃蠕動「減慢」，並使心跳加快、血壓增高、肝糖轉成葡萄糖，把能量送給肌肉。"},
+ {cat:"gon",q:"青春期男孩聲音變低沉、長出鬍鬚，是哪一個腺體所分泌的激素造成？",o:["睪丸","卵巢","腎上腺","甲狀腺"],a:0,
+  why:"睪丸分泌雄性激素，使男性表現出雄性第二性徵，例如長鬍鬚、聲音低沉。"},
+ {cat:"gon",q:"關於性腺，下列敘述何者正確？",o:["卵巢能製造卵，也能分泌雌性激素","睪丸只能製造精子，不分泌激素","男性的性腺是卵巢","女性的性腺是睪丸"],a:0,
+  why:"睪丸（男性性腺）：製造精子並分泌雄性激素。卵巢（女性性腺）：製造卵並分泌雌性激素。"},
+ /* 位置圖：代號在作答時固定為 甲~戊 */
+ {cat:"map",fig:true,q:"圖中代號「甲」所指的內分泌腺，被稱為內分泌系統的主宰，它是哪一個腺體？",o:["腦垂腺","甲狀腺","腎上腺","性腺"],a:0,
+  why:"位於頭部大腦下方的是腦垂腺，它調控其他內分泌腺，所以是主宰。"},
+ {cat:"map",fig:true,q:"緊張生氣時，圖中哪一個代號的腺體分泌量會增加？",o:["丙","乙","丁","戊"],a:0,
+  why:"丙是腎上腺，位於腎臟上方，緊急或劇烈運動時分泌腎上腺素。"},
+ {cat:"map",fig:true,q:"用餐後血糖增加，會刺激圖中哪一個代號的腺體分泌激素，使血糖降低？",o:["丁","乙","丙","戊"],a:0,
+  why:"丁是胰臟中的胰島，分泌胰島素降血糖，也分泌升糖素升血糖。"}
+];
+document.getElementById("qcount").textContent=Q.length;
+
+/* 人體內分泌腺位置示意圖（自繪簡圖） */
+const FIG=`<figure class="fig"><svg viewBox="0 0 200 330" role="img" aria-label="人體內分泌腺位置示意圖，標有甲到戊五個代號">
+<g fill="none" stroke="currentColor" stroke-width="2" opacity=".55" stroke-linecap="round" stroke-linejoin="round">
+<circle cx="100" cy="38" r="27"/>
+<path d="M90 64v14M110 64v14"/>
+<path d="M90 78C60 82 46 90 42 120l-10 90M110 78c30 4 44 12 48 42l10 90"/>
+<path d="M62 90c4 40 6 70 8 100h60c2-30 4-60 8-100"/>
+<path d="M70 190l-6 120M130 190l6 120M100 190v40"/>
+</g>
+<g font-family="Noto Sans TC,sans-serif" font-size="15" font-weight="700" text-anchor="middle">
+<circle cx="100" cy="36" r="9" fill="#0b6e63"/><text x="100" y="41.5" fill="#fff">甲</text>
+<circle cx="100" cy="85" r="9" fill="#c2410c"/><text x="100" y="90.5" fill="#fff">乙</text>
+<circle cx="78" cy="132" r="9" fill="#7c3aed"/><text x="78" y="137.5" fill="#fff">丙</text>
+<circle cx="122" cy="132" r="9" fill="#7c3aed"/><text x="122" y="137.5" fill="#fff">丙</text>
+<circle cx="100" cy="158" r="9" fill="#b45309"/><text x="100" y="163.5" fill="#fff">丁</text>
+<circle cx="100" cy="206" r="9" fill="#be185d"/><text x="100" y="211.5" fill="#fff">戊</text>
+</g></svg><figcaption>圖：內分泌腺位置示意（甲～戊，腎上腺左右各一，皆標丙）</figcaption></figure>`;
+
+/* ========= 工具 ========= */
+const $=id=>document.getElementById(id);
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const LT=["A","B","C","D"];
+let student={},paper=[],ans=[],cur=0,attempt=1,lastWrongIdx=[];
+
+/* 建立試卷：題目順序隨機；選項隨機（位置圖題的代號選項依 甲乙丙丁戊 排序） */
+function buildPaper(items){
+  return shuffle(items).map(src=>{
+    const correct=src.o[src.a];
+    const opts=src.fig&&src.o.every(t=>"甲乙丙丁戊".includes(t))?src.o.slice().sort((x,y)=>"甲乙丙丁戊".indexOf(x)-"甲乙丙丁戊".indexOf(y)):shuffle(src.o);
+    return {...src,opts,ci:opts.indexOf(correct)};
+  });
+}
+
+/* ========= 填寫資料 ========= */
+$("infoForm").addEventListener("submit",e=>{
+  e.preventDefault();
+  const cl=$("f-class").value.trim(),st=$("f-seat").value.trim(),em=$("f-mail").value.trim();
+  let ok=true;
+  const set=(id,m)=>{$(id).textContent=m;if(m)ok=false};
+  set("e-class",/^\d{3}$/.test(cl)||/^\d{2,4}$/.test(cl)?"":"請輸入班級數字，例如 101");
+  set("e-seat",/^\d{1,2}$/.test(st)&&+st>=1&&+st<=60?"":"座號請填 1 到 60 的數字");
+  set("e-mail",/^[^\s@]+@chc\.edu\.tw$/i.test(em)?"":"請填學校信箱，結尾必須是 @chc.edu.tw");
+  if(!ok)return;
+  student={cls:cl,seat:+st,email:em};
+  attempt=1;startQuiz(Q);
+});
+function show(id){["s-intro","s-quiz","s-result"].forEach(s=>$(s).classList.toggle("hidden",s!==id));window.scrollTo(0,0)}
+
+/* ========= 作答 ========= */
+function startQuiz(items){
+  paper=buildPaper(items);ans=new Array(paper.length).fill(-1);cur=0;
+  $("who").textContent=`${student.cls} 班 ${student.seat} 號`;
+  show("s-quiz");renderQ();
+}
+function renderQ(){
+  const p=paper[cur];
+  $("qcard").innerHTML=`<span class="qcat">${esc(CATS[p.cat].name)}</span>
+   <h2 class="qtext">第 ${cur+1} 題　${esc(p.q)}</h2>${p.fig?FIG:""}
+   <fieldset class="opts" style="min-width:0"><legend class="hidden">選項</legend>${p.opts.map((t,i)=>`
+    <label class="opt"><input type="radio" name="o" value="${i}" ${ans[cur]===i?"checked":""}><span class="lt">${LT[i]}</span><span>${esc(t)}</span></label>`).join("")}</fieldset>`;
+  $("qcard").querySelectorAll("input").forEach(r=>r.addEventListener("change",()=>{ans[cur]=+r.value;$("warn").textContent="";upd()}));
+  $("prev").disabled=cur===0;
+  $("next").textContent=cur===paper.length-1?"交卷":"下一題";
+  $("dots").innerHTML=paper.map((_,i)=>`<button type="button" class="dot ${ans[i]>=0?"done":""} ${i===cur?"cur":""}" data-i="${i}" aria-label="第 ${i+1} 題${ans[i]>=0?"，已作答":""}">${i+1}</button>`).join("");
+  $("dots").querySelectorAll(".dot").forEach(b=>b.addEventListener("click",()=>{cur=+b.dataset.i;$("warn").textContent="";renderQ()}));
+  upd();
+}
+function upd(){
+  const n=ans.filter(x=>x>=0).length;
+  $("prog").textContent=`第 ${cur+1} / ${paper.length} 題　已答 ${n} 題`;
+  $("fill").style.width=(n/paper.length*100)+"%";
+  $("dots").querySelectorAll(".dot").forEach((b,i)=>b.classList.toggle("done",ans[i]>=0));
+}
+$("prev").addEventListener("click",()=>{if(cur>0){cur--;renderQ()}});
+$("next").addEventListener("click",()=>{
+  if(cur<paper.length-1){cur++;renderQ();return}
+  const miss=ans.map((a,i)=>a<0?i+1:null).filter(Boolean);
+  if(miss.length){$("warn").textContent=`還有 ${miss.length} 題未作答：第 ${miss.join("、")} 題。請點下方題號回去作答。`;return}
+  finish();
+});
+
+/* ========= 回饋 ========= */
+function tier(pct){
+  if(pct>=90)return["內分泌達人","觀念非常紮實，各個腺體與激素的功能都掌握得很好。可以試著用自己的話，向同學說明血糖如何被胰島素與升糖素調節。"];
+  if(pct>=75)return["表現穩定","大部分概念已經清楚。看看下面標示的弱點單元與答錯題，補上最後幾個小缺口就很完整。"];
+  if(pct>=60)return["基礎及格，還有進步空間","主要概念有建立起來，但有些腺體與激素容易混淆。建議依下方「複習建議」逐項整理，再重做答錯題。"];
+  return["需要再複習一次","別灰心，內分泌系統的內容很適合用表格整理：腺體、位置、激素、功能、分泌異常的症狀。先從下方最低分的單元開始。"];
+}
+function finish(){
+  const total=paper.length;let right=0;const stat={};
+  paper.forEach((p,i)=>{
+    const s=stat[p.cat]||(stat[p.cat]={r:0,n:0});s.n++;
+    if(ans[i]===p.ci){right++;s.r++}
+  });
+  const wrong=paper.map((p,i)=>({p,i})).filter(x=>ans[x.i]!==x.p.ci);
+  lastWrongIdx=wrong.map(w=>w.p);
+  const score=Math.round(right/total*100),[tt,tm]=tier(score);
+  const order=Object.keys(CATS).filter(k=>stat[k]);
+  const weak=order.filter(k=>stat[k].r/stat[k].n<0.7).sort((a,b)=>stat[a].r/stat[a].n-stat[b].r/stat[b].n);
+  const lv=x=>x>=.8?"lv-hi":x>=.5?"lv-mid":"lv-lo";
+
+  const catHtml=order.map(k=>{const f=stat[k].r/stat[k].n;return `<div class="cat"><span>${esc(CATS[k].name)}</span><div class="bk"><div class="bv ${lv(f)}" style="width:${Math.max(f*100,3)}%"></div></div><span class="pc">${stat[k].r}/${stat[k].n}</span></div>`}).join("");
+  const advHtml=weak.length?weak.map(k=>`<div class="adv"><h3>${esc(CATS[k].name)}　答對 ${stat[k].r} / ${stat[k].n} 題</h3><p>${esc(CATS[k].tip)}　<span class="note">（課本 ${CATS[k].page} 附近）</span></p></div>`).join(""):`<div class="adv ok"><h3>各單元都在 70% 以上</h3><p>沒有明顯的弱點單元。想再進步，就把答錯題的解析讀一遍，並試著說明「為什麼其他選項不對」。</p></div>`;
+  const revHtml=wrong.length?wrong.map(({p,i})=>`<div class="ritem"><span class="qcat">${esc(CATS[p.cat].name)}</span><p class="q">第 ${i+1} 題　${esc(p.q)}</p>${p.fig?FIG:""}
+    <div class="ans"><span class="mine">你的答案：${LT[ans[i]]}. ${esc(p.opts[ans[i]])}</span><span class="right">正確答案：${LT[p.ci]}. ${esc(p.opts[p.ci])}</span></div>
+    <p class="why">解析：${esc(p.why)}</p></div>`).join(""):`<p>全部答對，沒有需要訂正的題目。</p>`;
+
+  const report=`【5-3 內分泌系統測驗成績】${attempt>1?"（答錯題重做）":""}
+班級：${student.cls}　座號：${student.seat}
+信箱：${student.email}
+分數：${score} 分（${right}/${total} 題）
+各單元：${order.map(k=>`${CATS[k].name} ${stat[k].r}/${stat[k].n}`).join("、")}
+待加強：${weak.length?weak.map(k=>CATS[k].name).join("、"):"無"}
+時間：${new Date().toLocaleString("zh-TW",{hour12:false})}`;
+
+  const payload={id:(window.crypto&&crypto.randomUUID)?crypto.randomUUID():String(Date.now())+Math.random().toString(16).slice(2),
+    cls:student.cls,seat:student.seat,email:student.email,attempt,score,right,total,
+    cats:order.map(k=>({name:CATS[k].name,r:stat[k].r,n:stat[k].n})),
+    weak:weak.map(k=>({name:CATS[k].name,page:CATS[k].page,tip:CATS[k].tip})),
+    wrong:wrong.map(({p,i})=>({no:i+1,cat:CATS[p.cat].name,q:p.q,mine:p.opts[ans[i]],right:p.opts[p.ci],why:p.why}))};
+  $("result").innerHTML=`<div class="rhead"><div class="eyebrow">5-3 內分泌系統測驗　成績單${attempt>1?"（答錯題重做）":""}</div>
+    <div class="id">${esc(student.cls)} 班　${esc(student.seat)} 號　${esc(student.email)}</div>
+    <div class="score"><span class="n">${score}</span><span class="of">分　答對 ${right} / ${total} 題</span></div>
+    <div class="tier">${esc(tt)}</div><p style="margin:0">${esc(tm)}</p></div>
+   <div class="sendst" id="sendst" role="status"></div>
+   <div class="rsec"><h2>各單元掌握度</h2><div class="cats">${catHtml}</div><p class="note">綠色 80% 以上、黃色 50–79%、紅色 50% 以下</p></div>
+   <div class="rsec"><h2>複習建議</h2><div class="advice">${advHtml}</div></div>
+   <div class="rsec"><h2>答錯題解析（${wrong.length} 題）</h2><div class="rev">${revHtml}</div></div>
+   <div class="rsec"><h2>成績回報</h2><p class="note">需要時可複製下面的文字，傳給老師或貼到筆記。</p>
+    <textarea class="report" id="report" readonly>${esc(report)}</textarea>
+    <div class="acts">
+     <button class="btn" id="copy" type="button">複製成績回報</button>
+     ${wrong.length?`<button class="btn ghost" id="retry" type="button">只重做答錯的 ${wrong.length} 題</button>`:""}
+     <button class="btn ghost" id="again" type="button">重新測驗全部題目</button>
+    </div><p class="note" id="copied" role="status"></p></div>`;
+  $("copy").addEventListener("click",async()=>{
+    const ta=$("report");
+    try{await navigator.clipboard.writeText(ta.value);$("copied").textContent="已複製，可以貼到信件或群組。"}
+    catch(e){ta.focus();ta.select();$("copied").textContent="請按 Ctrl+C（手機長按選取）複製上方文字。"}
+  });
+  if($("retry"))$("retry").addEventListener("click",()=>{attempt++;startQuiz(lastWrongIdx)});
+  $("again").addEventListener("click",()=>{attempt=1;startQuiz(Q)});
+  show("s-result");
+  sendResult(payload);
+}
+
+/* ========= 自動寄信與記錄（Google Apps Script） ========= */
+async function sendResult(payload){
+  const box=$("sendst");
+  const set=(cls,msg,retry)=>{box.className="sendst "+cls;box.textContent=msg;
+    if(retry){const b=document.createElement("button");b.type="button";b.className="btn ghost";b.textContent="重新寄送";b.addEventListener("click",()=>sendResult(payload));box.appendChild(document.createElement("br"));box.appendChild(b)}};
+  if(!ENDPOINT){set("bad","尚未設定寄信服務，這次不會自動寄信。請按下方「複製成績回報」傳給老師。");return}
+  set("wait","正在寄送成績到 "+payload.email+" ，請稍候，先不要關閉這個頁面。");
+  try{
+    const res=await fetch(ENDPOINT,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(payload)});
+    const out=await res.json();
+    if(out&&out.ok){set("ok","已把回饋寄到 "+payload.email+"（若看不到信，請查看垃圾郵件匣）。成績已記錄給老師。")}
+    else{set("bad","寄送失敗："+((out&&out.error)||"未知原因")+"。你仍可複製成績回報傳給老師。",true)}
+  }catch(e){
+    set("bad","無法確認是否寄出（可能是網路問題）。可以按「重新寄送」，不會重複記錄成績；也可複製成績回報傳給老師。",true);
+  }
+}
+</script>
+</body>
+</html>
